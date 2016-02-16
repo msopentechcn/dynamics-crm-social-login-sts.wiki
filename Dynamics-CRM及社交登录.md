@@ -38,4 +38,20 @@ Dynamics CRM的用户系统是基于Active Directory的，任何一个Dynamics C
 
 STS主要由两部分组成
 
-第一部分是STS的说明，一份`FederationMetadata.xml`,这份说明文件说明了STS的标示信息，以及STS提供的认证资料内容。这些信息中同时包含一份X.509标准的公钥信息，这个信息同STS的标示信息一起，提供RP的信任信息。这份文件的含义和格式在OASIS中有详细的说明，但是一般而言，我们并不需要完全理解。你可以在代码中找到一份示例的说明文件，关于这份文件的详细说明将在下一部分提及。
+第一部分是STS的说明，一份`FederationMetadata.xml`,这份说明文件说明了STS的标示信息，以及STS提供的认证资料内容。这些信息中同时包含一份X.509标准的公钥信息，这个信息同STS的标示信息一起，提供RP的信任信息。这份文件的含义和格式在OASIS中有详细的说明，但是一般而言，我们并不需要完全理解。你可以在代码中找到一份示例的说明文件，关于这份文件的详细说明将在[下一部分](https://github.com/rapidhere/dynamics-crm-social-login-sts/wiki/%E4%BB%A3%E7%A0%81%E8%AF%B4%E6%98%8E%E5%8F%8Abuild%5BTODO%5D)提及。
+
+STS的第二部分就是认证的终结点(End Points)，终结点信息在`FederationMetadata.xml`中定义，RP通过这些定义来获取访问`End Points`的途径。
+
+关于通过WIF实现STS请阅读[下一部分](https://github.com/rapidhere/dynamics-crm-social-login-sts/wiki/%E4%BB%A3%E7%A0%81%E8%AF%B4%E6%98%8E%E5%8F%8Abuild%5BTODO%5D)
+
+### 三. 社交登录
+
+目前绝大部分的社交平台都已经支持了OAuth 2.0的认证登录接口，国内的社交平台，像微博，qq，微信等都已经完整地支持了OAuth标准。
+
+如果你不了解OAuth 2.0，你可以通过阅读阮一峰的这篇[Blog](http://www.ruanyifeng.com/blog/2014/05/oauth_2_0.html)来学习。
+
+我们将以github的OAuth作为示例，因为github的开放登录申请配置简单，不需要审核，同时，也是完整的一个流程。
+
+在整合了github后我们的登录过程大致如图。
+
+![Claims-Based Authentication With Github](https://raw.githubusercontent.com/rapidhere/dynamics-crm-social-login-sts/master/pic/claims-based-auth-with-github.png)
