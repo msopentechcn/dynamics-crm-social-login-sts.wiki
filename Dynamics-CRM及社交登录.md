@@ -16,9 +16,9 @@ Dynamics CRM提供了多种认证用户的方式，你可以在这片[文章](ht
 
 一个典型的`Claims-Based Authentication`的登录过程也在图中显示，主要有以下三个过程
 
-* 1. 客户向RP(在这里就是Dynamics CRM)发起登录请求。
-* 2. RP本身没有认证用户的能力，于是拒绝这次请求，并且发起一个重定向回复，使得用户的请求被定位到STS上。
-* 3. STS和用户进行交互，认证用户后将用户的认证资料（可能包括姓名，性别，身份证号等）生成，并且通过某种格式（比如SAML1.1协议）表示出来，返回给RP,RP读取这些资料，将用户登录到自己的系统中。在这个过程中，为了防止认证资料泄露而产生安全漏洞，我们可以使用加密方法来加密这些资料，但是对于Claims-Based Authentication，这不是必须的，我们的代码中也不会涉及到加密这一块。**但是，在生产环境中，请务必加密这些信息，以免发生资料泄露。**
+  1. 客户向RP(在这里就是Dynamics CRM)发起登录请求。
+  2. RP本身没有认证用户的能力，于是拒绝这次请求，并且发起一个重定向回复，使得用户的请求被定位到STS上。
+  3. STS和用户进行交互，认证用户后将用户的认证资料（可能包括姓名，性别，身份证号等）生成，并且通过某种格式（比如SAML1.1协议）表示出来，返回给RP,RP读取这些资料，将用户登录到自己的系统中。在这个过程中，为了防止认证资料泄露而产生安全漏洞，我们可以使用加密方法来加密这些资料，但是对于Claims-Based Authentication，这不是必须的，我们的代码中也不会涉及到加密这一块。**但是，在生产环境中，请务必加密这些信息，以免发生资料泄露。**
 
 Dynamics CRM的用户系统是基于Active Directory的，任何一个Dynamics CRM在注册前必须事先存在于Active Directory中。Dynamics CRM为了通过Active Directory获取用户信息，必须获取以下基本的认证资料
 
@@ -56,4 +56,12 @@ STS的第二部分就是认证的终结点(End Points)，终结点信息在`Fede
 
 ![Claims-Based Authentication With Github](https://raw.githubusercontent.com/rapidhere/dynamics-crm-social-login-sts/master/pic/claims-based-auth-with-github.png)
 
-修改test
+
+  1. 客户向RP(在这里就是Dynamics CRM)发起登录请求。
+  2. RP本身没有认证用户的能力，于是拒绝这次请求，并且发起一个重定向回复，使得用户的请求被定位到STS上。
+  3. STS为了确认用户身份，需要用户的Github信息，因此STS重定向用户到Github。Github服务器发现用户没有登录Github，于是引导用户登录并且确认授权信息。在用户正常登录并且授权STS（在Github上表现为一个Application，请参考[部署](https://github.com/msopentechcn/dynamics-crm-social-login-sts/wiki/%E9%83%A8%E7%BD%B2%E5%8F%8A%E7%A4%BA%E4%BE%8B%E6%BC%94%E7%A4%BA)章节）。
+  4. 在用户正确登录并且授权之后，Github生成一个短时限的code，并将code写入重定向url中，然后重定向用户返回STS。
+  5. STS利用code，同Github交换获得长时限的`Access Token`，这是一个长时限的标示，利用这个标示STS将有能力获得用户在Github上授权STS可以访问的信息。STS利用`Access Token`从Github上获取到用户的`Open ID`，这个ID是用户在Github上的唯一标示。获取了ID之后，STS在自己维护的一张表中查找ID对应的UPN,Primary SID,Name等认证资料。如果没有找到，用户不属于Dynamics CRM，不能继续登录。否则，进入下一步。
+  6. STS将查找到的认证资料按照`SAML 1.1`协议生成`Claims`，并且返回给RP。RP确认资料及其合法性后，登录用户到Dynamics CRM。
+
+至此，我们利用Github的OAuth确认了用户身份，并将其登录到Dynamics CRM上。可以看到两个关键点，首先是整个过程中,Github和Dynamics CRM双方互不可见。其次，从Github账号到Dynamics CRM账号的绑定关系，需要我们自己在STS上维护。
