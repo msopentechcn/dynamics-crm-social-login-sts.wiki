@@ -38,11 +38,11 @@ Dynamics CRM的用户系统是基于Active Directory的，任何一个Dynamics C
 
 STS主要由两部分组成
 
-第一部分是STS的说明，一份`FederationMetadata.xml`,这份说明文件说明了STS的标示信息，以及STS提供的认证资料内容。这些信息中同时包含一份X.509标准的公钥信息，这个信息同STS的标示信息一起，提供RP的信任信息。这份文件的含义和格式在OASIS中有详细的说明，但是一般而言，我们并不需要完全理解。你可以在代码中找到一份示例的说明文件，关于这份文件的详细说明将在[下一部分](https://github.com/rapidhere/dynamics-crm-social-login-sts/wiki/%E4%BB%A3%E7%A0%81%E8%AF%B4%E6%98%8E%E5%8F%8Abuild%5BTODO%5D)提及。
+第一部分是STS的说明，一份`FederationMetadata.xml`,这份说明文件说明了STS的标示信息，以及STS提供的认证资料内容。这些信息中同时包含一份X.509标准的公钥信息，这个信息同STS的标示信息一起，提供RP的信任信息。这份文件的含义和格式在OASIS中有详细的说明，但是一般而言，我们并不需要完全理解。你可以在代码中找到一份示例的说明文件，关于这份文件的详细说明将在[代码说明](https://github.com/msopentechcn/dynamics-crm-social-login-sts/wiki/%E4%BB%A3%E7%A0%81%E8%AF%B4%E6%98%8E%E5%8F%8Abuild)提及。
 
 STS的第二部分就是认证的终结点(End Points)，终结点信息在`FederationMetadata.xml`中定义，RP通过这些定义来获取访问`End Points`的途径。
 
-关于通过WIF实现STS请阅读[下一部分](https://github.com/rapidhere/dynamics-crm-social-login-sts/wiki/%E4%BB%A3%E7%A0%81%E8%AF%B4%E6%98%8E%E5%8F%8Abuild%5BTODO%5D)
+关于通过WIF实现STS请阅读[代码说明](https://github.com/msopentechcn/dynamics-crm-social-login-sts/wiki/%E4%BB%A3%E7%A0%81%E8%AF%B4%E6%98%8E%E5%8F%8Abuild)
 
 ### 三. 社交登录
 
