@@ -55,3 +55,5 @@ STS的第二部分就是认证的终结点(End Points)，终结点信息在`Fede
 在整合了github后我们的登录过程大致如图。
 
 ![Claims-Based Authentication With Github](https://raw.githubusercontent.com/rapidhere/dynamics-crm-social-login-sts/master/pic/claims-based-auth-with-github.png)
+
+修改test
