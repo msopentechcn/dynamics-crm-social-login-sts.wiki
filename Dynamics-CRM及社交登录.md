@@ -1,7 +1,5 @@
-一. 说明
+一. Dynamics CRM的登录方式
 ---
-
-### 1. Dynamics CRM的登录方式
 Dynamics CRM提供了多种认证用户的方式，你可以在这片[文章](https://msdn.microsoft.com/en-us/library/gg328497.aspx)中看到详细的说明。
 
 默认的Dynamics CRM服务器使用`Windows登录`来认证用户，需要繁琐的域配置。作为替代方案，Dynamics CRM允许通过`Claims-Based Authentication`来使用外部认证服务（[详细说明](https://msdn.microsoft.com/en-us/library/gg334502.aspx)），以提供更加安全和灵活的认证方法。
@@ -30,7 +28,8 @@ Dynamics CRM的用户系统是基于Active Directory的，任何一个Dynamics C
 
 这些信息可以从Active Directory中直接获得，但是需要专门的SDK，这会使得我们的示例变得复杂。在这里，我们使用一个预定义的账号来完成登录的演示，并使用一个变通的方法来完成注册的演示，以避开在代码中与Active Directory交互。
 
-### 二. 实现Security Token Service
+二. 实现Security Token Service
+---
 
 可以看出，在`Claims-Based Authentication`的架构下，所有的认证任务被移交到了外部的STS上，这使得我们在遵循协议的情况下，可以为Dynamics CRM接入自己的认证方式，其中就包括社交账号认证。
 
@@ -44,7 +43,8 @@ STS的第二部分就是认证的终结点(End Points)，终结点信息在`Fede
 
 关于通过WIF实现STS请阅读[代码说明](https://github.com/msopentechcn/dynamics-crm-social-login-sts/wiki/%E4%BB%A3%E7%A0%81%E8%AF%B4%E6%98%8E%E5%8F%8Abuild)
 
-### 三. 社交登录
+三. 社交登录
+---
 
 目前绝大部分的社交平台都已经支持了OAuth 2.0的认证登录接口，国内的社交平台，像微博，qq，微信等都已经完整地支持了OAuth标准。
 
